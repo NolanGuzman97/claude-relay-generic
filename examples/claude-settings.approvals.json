@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$HOME/.claude-relay/approval-hook.mjs\"",
+            "timeout": 1500
+          }
+        ]
+      }
+    ]
+  }
+}

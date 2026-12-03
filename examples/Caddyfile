@@ -1,0 +1,4 @@
+# Example reverse proxy with automatic HTTPS. Replace relay.example.com.
+relay.example.com {
+    reverse_proxy 127.0.0.1:8787
+}

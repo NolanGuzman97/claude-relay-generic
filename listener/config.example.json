@@ -1,0 +1,12 @@
+{
+  "relay_url": "https://relay.example.com",
+  "listener_token": "<LISTENER_TOKEN>",
+  "claude_bin": "claude",
+  "work_dir": "~/ClaudeWork",
+  "poll_seconds": 5,
+  "max_task_minutes": 30,
+  "default_agent": "dispatcher",
+  "allowed_agents": ["dispatcher"],
+  "allowed_tools": "Read,Write,Edit,Glob,Grep,WebSearch,WebFetch",
+  "permission_mode": "acceptEdits"
+}

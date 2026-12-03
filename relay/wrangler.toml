@@ -1,0 +1,36 @@
+name = "claude-relay"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# Default: deploy to https://claude-relay.<your-subdomain>.workers.dev
+workers_dev = true
+
+# To serve on your own domain (it must be on Cloudflare DNS), set workers_dev = false
+# and replace relay.example.com with your TUNNEL_HOSTNAME / custom hostname:
+# routes = [
+#   { pattern = "relay.example.com", custom_domain = true }
+# ]
+
+[[durable_objects.bindings]]
+name = "QUEUE"
+class_name = "TaskQueue"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["TaskQueue"]
+
+# Secrets (set with `npx wrangler secret put <NAME>`, never written here):
+#   RELAY_TOKEN     - your client uses this to send tasks, read results and decide approvals
+#   LISTENER_TOKEN  - only the listener on your computer uses this
+# Optional, for the /status page behind Cloudflare Access:
+#   ACCESS_TEAM_DOMAIN, ACCESS_AUD, ACCESS_EMAIL
+
+# Optional email notices via Cloudflare Email Routing. Without this block the relay
+# works normally; /listener/notify returns 503 and approvals are not emailed.
+# [[send_email]]
+# name = "EMAIL"
+# destination_address = "you@example.com"
+#
+# [vars]
+# EMAIL_FROM = "relay@example.com"
+# EMAIL_TO = "you@example.com"

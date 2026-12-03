@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+config.json
+*.log
+logs/
+data/
+runtime/
+*.sqlite
+*.sqlite-*
+.wrangler/
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store

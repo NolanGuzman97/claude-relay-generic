@@ -1,0 +1,8 @@
+# Example for exposing a LOCALLY running relay through a Cloudflare Tunnel.
+# Copy this file to ~/.cloudflared/claude-relay.yml (outside the repo), then replace every <placeholder>.
+tunnel: <TUNNEL_ID>
+credentials-file: <PATH_TO_TUNNEL_CREDENTIALS_JSON>
+ingress:
+  - hostname: <TUNNEL_HOSTNAME>
+    service: http://127.0.0.1:8787   # RELAY_HOST:RELAY_PORT
+  - service: http_status:404
